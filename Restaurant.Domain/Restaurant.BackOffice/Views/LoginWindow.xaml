@@ -1,0 +1,31 @@
+﻿<Window x:Class="Restaurant.BackOffice.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Connexion - RestaurantManager" Height="560" Width="460" Language="fr-FR"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#FFF7ED">
+    <Grid Margin="36">
+        <StackPanel VerticalAlignment="Center">
+            <Image Source="/Restaurant.BackOffice;component/Assets/logo.png" Stretch="Uniform" Height="72" Width="170"
+                   HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Text="RestaurantManager" FontSize="24" FontWeight="SemiBold" Foreground="#30221B" HorizontalAlignment="Center" Margin="0,8,0,4"/>
+            <TextBlock Text="Connexion au back-office" FontSize="13" Foreground="#806C5D" HorizontalAlignment="Center" Margin="0,0,0,18"/>
+
+            <Border Background="#FFFCF8" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="12" Padding="28">
+                <StackPanel>
+                    <TextBlock Text="Email" FontSize="13" Foreground="#544034"/>
+                    <TextBox x:Name="TxtEmail" />
+
+                    <TextBlock Text="Mot de passe" FontSize="13" Foreground="#544034"/>
+                    <PasswordBox x:Name="TxtPassword" />
+
+                    <TextBlock x:Name="TxtError" Foreground="#C65B55" FontSize="13" Margin="0,0,0,10" TextWrapping="Wrap" Visibility="Collapsed"/>
+
+                    <Button Content="Se connecter" Click="Login_Click" Style="{StaticResource PrimaryButton}" Margin="0,8,0,0" Height="38"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Comptes démo : admin@restaurant.local / Admin@123!" FontSize="11" Foreground="#806C5D" HorizontalAlignment="Center" Margin="0,16,0,0" TextWrapping="Wrap" TextAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>

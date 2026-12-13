@@ -1,0 +1,13 @@
+﻿@{ ViewData["Title"] = "Accès refusé"; }
+
+<div class="container" style="padding-top:44px">
+    <div class="empty-state" style="max-width:640px; margin:0 auto">
+        <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></span>
+        <h1 style="margin:0 0 8px; color:var(--ink)">Accès refusé</h1>
+        <p>Vous n'avez pas les droits nécessaires pour accéder à cette page.</p>
+        <div class="hero-actions" style="justify-content:center">
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Retour à l'accueil</a>
+            <a class="btn btn-outline" asp-controller="Menu" asp-action="Index">Voir le menu</a>
+        </div>
+    </div>
+</div>

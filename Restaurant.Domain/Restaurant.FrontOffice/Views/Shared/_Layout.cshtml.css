@@ -1,0 +1,4 @@
+﻿/* CSS scopé du layout volontairement vidé : tout le thème est centralisé
+   dans wwwroot/css/site.css (variables crème/orange de la maquette).
+   L'ancien fichier contenait des règles Bootstrap par défaut
+   (.btn-primary bleu #1b6ec2) qui entraient en conflit avec le thème. */

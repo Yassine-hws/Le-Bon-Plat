@@ -1,0 +1,75 @@
+<UserControl x:Class="Restaurant.BackOffice.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <DockPanel Margin="0,0,0,16">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="Vue d'ensemble" FontSize="18" FontWeight="SemiBold" Foreground="#30221B"/>
+                    <TextBlock x:Name="TxtDate" Text="-" Foreground="#806C5D" FontSize="12" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button Content="Actualiser" Click="Refresh_Click" Style="{StaticResource NeutralButton}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </DockPanel>
+
+            <UniformGrid Columns="4" Margin="0,0,0,20">
+                <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,0,12,0">
+                    <StackPanel>
+                        <Border Width="44" Height="44" CornerRadius="12" Background="#F9E4D6" HorizontalAlignment="Left">
+                            <Path Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#AD5735" StrokeThickness="1.8" Fill="Transparent" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M4 6 H20 V20 H4 Z M4 10 H20 M8 3 V7 M16 3 V7"/>
+                        </Border>
+                        <TextBlock Text="Réservations du jour" Foreground="#806C5D" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                        <TextBlock x:Name="TxtResaJour" Text="-" FontSize="30" FontWeight="Bold" Foreground="#AD5735" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,0,12,0">
+                    <StackPanel>
+                        <Border Width="44" Height="44" CornerRadius="12" Background="#FDF0E2" HorizontalAlignment="Left">
+                            <Path Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#B5722A" StrokeThickness="1.8" Fill="Transparent" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M12 7 a5 5 0 1 1 -0.01 0 M12 8.5 V12 L15 14"/>
+                        </Border>
+                        <TextBlock Text="En attente" Foreground="#806C5D" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                        <TextBlock x:Name="TxtEnAttente" Text="-" FontSize="30" FontWeight="Bold" Foreground="#B5722A" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Padding="20" Margin="0,0,12,0">
+                    <StackPanel>
+                        <Border Width="44" Height="44" CornerRadius="12" Background="#EAF1EB" HorizontalAlignment="Left">
+                            <Path Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#66856B" StrokeThickness="1.8" Fill="Transparent" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M9 11 a3.5 3.5 0 1 1 -0.01 0 M3 20 c0.9-3.2 3.1-5 6-5 s5.1 1.8 6 5 M15.5 5.3 a3.5 3.5 0 0 1 0 5.8 M17.5 15.3 c1.8 0.7 3 2.2 3.5 4.7"/>
+                        </Border>
+                        <TextBlock Text="Clients enregistrés" Foreground="#806C5D" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                        <TextBlock x:Name="TxtClients" Text="-" FontSize="30" FontWeight="Bold" Foreground="#66856B" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardBorder}" Padding="20">
+                    <StackPanel>
+                        <Border Width="44" Height="44" CornerRadius="12" Background="#F4E5D3" HorizontalAlignment="Left">
+                            <Path Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center" Stroke="#C66B43" StrokeThickness="1.8" Fill="Transparent" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M3 6 H21 V18 H3 Z M12 9.5 a2.5 2.5 0 1 1 -0.01 0"/>
+                        </Border>
+                        <TextBlock Text="Chiffre d'affaires (paiements)" Foreground="#806C5D" FontSize="13" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtCA" Text="-" FontSize="30" FontWeight="Bold" Foreground="#30221B" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Border Style="{StaticResource CardBorder}" Padding="18">
+                <StackPanel>
+                    <TextBlock Text="Prochaines réservations" FontSize="16" FontWeight="SemiBold" Foreground="#30221B" Margin="0,0,0,10"/>
+                    <Grid Height="300">
+                        <DataGrid x:Name="GridReservations" Height="300">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="#" Binding="{Binding Id}" Width="60"/>
+                                <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Date" Binding="{Binding DateReservation, StringFormat=dd/MM/yyyy}" Width="100"/>
+                                <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Horaire" Binding="{Binding Heure}" Width="130"/>
+                                <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Client" Binding="{Binding ClientNom}" Width="*"/>
+                                <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Table" Binding="{Binding TableNumero}" Width="80"/>
+                                <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Pers." Binding="{Binding NombrePersonnes}" Width="70"/>
+                                <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Statut" Binding="{Binding Statut}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock x:Name="TxtEmpty" Text="Aucune réservation à venir pour le moment." Visibility="Collapsed"
+                                   Foreground="#806C5D" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

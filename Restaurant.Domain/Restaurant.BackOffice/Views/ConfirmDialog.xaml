@@ -1,0 +1,29 @@
+<Window x:Class="Restaurant.BackOffice.Views.ConfirmDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Confirmation" Width="440" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        PreviewMouseLeftButtonDown="Window_PreviewMouseLeftButtonDown">
+    <Window.Resources>
+        <SolidColorBrush x:Key="DangerBgBrush" Color="#FBEFEA"/>
+        <SolidColorBrush x:Key="InfoBgBrush" Color="#F4E5D3"/>
+    </Window.Resources>
+    <Border Margin="10" Background="#FFFCF8" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="16" Padding="28">
+        <Border.Effect>
+            <DropShadowEffect Color="#AD5735" Opacity="0.18" BlurRadius="18" ShadowDepth="4"/>
+        </Border.Effect>
+        <StackPanel>
+            <Border x:Name="IconBg" Width="52" Height="52" CornerRadius="26" Background="#F4E5D3" HorizontalAlignment="Left">
+                <TextBlock x:Name="TxtIcon" Text="?" FontSize="26" FontWeight="Bold" Foreground="#AD5735"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock x:Name="TxtTitle" Text="Confirmation" FontSize="19" FontWeight="SemiBold" Foreground="#30221B" TextWrapping="Wrap" Margin="0,14,0,0"/>
+            <TextBlock x:Name="TxtMessage" Text="" FontSize="14" Foreground="#544034" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                <Button x:Name="BtnCancel" Content="Non" Click="BtnCancel_Click" Style="{StaticResource NeutralButton}" MinWidth="96" Margin="0,0,8,0"/>
+                <Button x:Name="BtnConfirm" Content="Oui" Click="BtnConfirm_Click" Style="{StaticResource PrimaryButton}" MinWidth="96" IsDefault="True"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

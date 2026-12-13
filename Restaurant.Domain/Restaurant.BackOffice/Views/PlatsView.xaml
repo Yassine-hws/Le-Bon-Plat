@@ -1,0 +1,136 @@
+<UserControl x:Class="Restaurant.BackOffice.Views.PlatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Restaurant.BackOffice.Controls"
+             xmlns:conv="clr-namespace:Restaurant.BackOffice.Converters">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" MinHeight="180"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,0,0,12">
+            <WrapPanel VerticalAlignment="Bottom">
+                <StackPanel Width="220" Margin="0,0,10,0">
+                    <TextBlock Text="Rechercher par nom" FontSize="12" Foreground="#544034"/>
+                    <TextBox x:Name="TxtRecherche" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Width="200" Margin="0,0,10,0">
+                    <TextBlock Text="Catégorie" FontSize="12" Foreground="#544034"/>
+                    <ComboBox x:Name="CmbFiltreCategorie" Margin="0,4,0,0" DisplayMemberPath="Label" SelectedValuePath="Id"/>
+                </StackPanel>
+                <StackPanel Width="160" Margin="0,0,10,0">
+                    <TextBlock Text="Disponibilité" FontSize="12" Foreground="#544034"/>
+                    <ComboBox x:Name="CmbFiltreDispo" Margin="0,4,0,0" SelectedIndex="0">
+                        <ComboBoxItem Content="Tous" Tag="all"/>
+                        <ComboBoxItem Content="Disponibles" Tag="yes"/>
+                        <ComboBoxItem Content="Indisponibles" Tag="no"/>
+                    </ComboBox>
+                </StackPanel>
+                <Button Content="Rechercher" Click="Rechercher_Click" Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,8,0" Height="34"/>
+                <Button Content="Réinitialiser" Click="Reinitialiser_Click" Style="{StaticResource SecondaryButton}" VerticalAlignment="Bottom" Margin="0,0,8,0" Height="34"/>
+                <Button Content="Actualiser" Click="Refresh_Click" Style="{StaticResource SecondaryButton}" VerticalAlignment="Bottom" Height="34"/>
+            </WrapPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <TextBlock Text="Liste des plats" FontSize="16" FontWeight="SemiBold" Foreground="#30221B" DockPanel.Dock="Left"/>
+                    <TextBlock x:Name="TxtCount" Foreground="#806C5D" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                </DockPanel>
+                <controls:PaginationBar x:Name="Pager" DockPanel.Dock="Bottom"/>
+                <DataGrid x:Name="GridPlats" SelectionChanged="GridPlats_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Id" Binding="{Binding Id}" Width="55"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Nom" Binding="{Binding Nom}" Width="180"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Catégorie" Binding="{Binding CategorieNom}" Width="140"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Description" Binding="{Binding Description}" Width="*"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Prix (DH)" Binding="{Binding PrixAffiche}" Width="90"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Disponible" Binding="{Binding DisponibiliteAffiche}" Width="90"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Image" Binding="{Binding ImageUrl}" Width="180"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,12,0,0">
+            <DockPanel>
+            <Border DockPanel.Dock="Bottom" BorderBrush="#E9D5C1" BorderThickness="0,1,0,0" Padding="0,6,0,0" Margin="0,4,0,0">
+                <StackPanel>
+                    <WrapPanel>
+                        <Button Content="Ajouter" Click="Ajouter_Click" Style="{StaticResource PrimaryButton}"/>
+                        <Button Content="Modifier" Click="Modifier_Click" Style="{StaticResource SecondaryButton}"/>
+                        <Button Content="Activer / Désactiver" Click="ToggleDisponibilite_Click" Style="{StaticResource SecondaryButton}"/>
+                        <Button Content="Supprimer" Click="Supprimer_Click" Style="{StaticResource DangerButton}"/>
+                        <Button Content="Vider le formulaire" Click="Vider_Click" Style="{StaticResource SecondaryButton}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          MaxHeight="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=ActualHeight, Converter={StaticResource FormMaxHeightConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Détails du plat" FontSize="16" FontWeight="SemiBold" Foreground="#30221B" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="TxtMessage" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,0,0,10" FontSize="13"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Nom *" FontSize="12" Foreground="#544034"/>
+                            <TextBox x:Name="TxtNom"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,10,0">
+                            <TextBlock Text="Catégorie *" FontSize="12" Foreground="#544034"/>
+                            <ComboBox x:Name="CmbCategorie" DisplayMemberPath="Nom" SelectedValuePath="Id"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="2">
+                            <TextBlock Text="Prix (DH) *" FontSize="12" Foreground="#544034"/>
+                            <TextBox x:Name="TxtPrix"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,10,0">
+                            <TextBlock Text="Description" FontSize="12" Foreground="#544034"/>
+                            <TextBox x:Name="TxtDescription"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="2">
+                            <TextBlock Text="Image (chemin relatif)" FontSize="12" Foreground="#544034"/>
+                            <DockPanel>
+                                <Button Content="Parcourir..." Click="BrowseImage_Click" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Margin="8,4,0,10" Padding="10,6"/>
+                                <TextBox x:Name="TxtImageUrl" IsReadOnly="True"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Grid>
+                    <CheckBox x:Name="ChkDisponible" Content="Plat disponible" IsChecked="True" Margin="0,0,0,10" Foreground="#544034"/>
+                    <TextBlock Text="* Champs obligatoires. Formats image autorisés : JPG, JPEG, PNG, WEBP (max 2 Mo). La suppression est bloquée si le plat est lié à des commandes." Foreground="#806C5D" FontSize="12" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Border Grid.Column="1" BorderBrush="#F0E0CC" BorderThickness="1,0,0,0" Padding="16,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Aperçu image" FontSize="14" FontWeight="SemiBold" Foreground="#30221B" Margin="0,0,0,10"/>
+                        <Border BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="6" Background="#FFFCF8" Height="180">
+                            <Grid>
+                                <TextBlock x:Name="TxtNoImage" Text="Aucune image" Foreground="#999" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Image x:Name="ImgPreview" Stretch="Uniform" Margin="6"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="TxtImageInfo" Foreground="#806C5D" FontSize="11" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

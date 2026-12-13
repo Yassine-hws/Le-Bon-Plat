@@ -1,0 +1,31 @@
+@model Restaurant.Domain.Entities.Plat
+@* Carte plat façon maquette de référence : photographie ronde en surplomb,
+   nom et description centrés, prix + bouton pilule en bas.
+   L'image reste l'ImageUrl dynamique de la base ; le cercle affiche les
+   initiales du plat en secours (image absente ou en erreur). *@
+@{
+    var initiales = string.Concat(
+        Model.Nom.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(mot => char.ToUpper(mot[0])));
+}
+<article class="plat-card">
+    <div class="plat-thumb">
+        <span class="plat-initials" aria-hidden="true">@initiales</span>
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.Nom" loading="lazy" onerror="this.remove()" />
+        }
+    </div>
+    <div class="plat-body">
+        <div class="menu-card-top">
+            <span class="badge">@Model.Categorie?.Nom</span>
+        </div>
+        <h3><a asp-controller="Menu" asp-action="Details" asp-route-id="@Model.Id">@Model.Nom</a></h3>
+        <p class="plat-desc">@Model.Description</p>
+        <div class="plat-foot">
+            <span class="price">@Model.Prix.ToString("0.00") DH</span>
+            <a class="btn btn-primary btn-small" asp-controller="Menu" asp-action="Details" asp-route-id="@Model.Id">Découvrir</a>
+        </div>
+    </div>
+</article>

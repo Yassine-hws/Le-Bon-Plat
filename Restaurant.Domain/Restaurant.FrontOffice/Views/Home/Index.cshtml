@@ -1,0 +1,183 @@
+@model IEnumerable<Restaurant.Domain.Entities.Plat>
+@using Restaurant.Domain.Entities
+@{
+    ViewData["Title"] = "Accueil";
+    var categoriesHero = ViewBag.Categories as List<Categorie> ?? new List<Categorie>();
+    // Photographies dédiées de l'accueil : hero = saumon grillé, « À propos » = salle du restaurant.
+    var heroImage = "/images/hero-saumon.png";
+}
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="hero-pill">Bienvenue chez RestaurantManager</span>
+            <h1>Le goût de l'authenticité, servi frais chaque jour</h1>
+            <p class="lead">
+                Une cuisine authentique, une réservation simple et rapide.
+                Découvrez notre menu et réservez votre table en quelques clics.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" asp-controller="Menu" asp-action="Index">Découvrir le menu</a>
+                <a class="btn btn-outline" asp-controller="Reservations" asp-action="Creer">Réserver une table</a>
+            </div>
+            <ul class="hero-trust">
+                <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg></span> Plats préparés avec des produits frais</li>
+                <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg></span> Tables disponibles en temps réel</li>
+                <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg></span> Suivi de votre réservation en ligne</li>
+            </ul>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-ring">
+                <span class="hero-photo-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18" /><path d="M5 19a7 7 0 0 1 14 0" /><path d="M12 12V10" /><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none" /></svg></span>
+                <img class="hero-photo" src="@heroImage" alt="Saumon grillé, plat signature du restaurant" onerror="this.remove()" />
+            </div>
+                <div class="hero-dish-card">
+                    <span class="hero-dish-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.7l-5.4 3-1.1-6.1L1 9.4l6.1-.8z" /></svg></span>
+                    <span>
+                        <strong>Notre sélection du moment</strong>
+                        <span class="small"><a asp-controller="Menu" asp-action="Index">Voir le menu</a></span>
+                    </span>
+                </div>
+            @if (categoriesHero.Count > 0)
+            {
+                <div class="hero-cats" aria-label="Nos catégories">
+                    @foreach (var cat in categoriesHero)
+                    {
+                        <a asp-controller="Menu" asp-action="Index" asp-route-categorieId="@cat.Id">@cat.Nom</a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <section class="section" aria-labelledby="plats-populaires-titre">
+        <div class="row-between" style="align-items:flex-end">
+            <div class="section-head">
+                <p class="eyebrow">Notre sélection</p>
+                <h2 id="plats-populaires-titre">Plats populaires</h2>
+                <p>Découvrez les plats que nos clients adorent — chacun préparé avec soin et les meilleurs ingrédients.</p>
+            </div>
+            <a class="btn btn-outline btn-small" asp-controller="Menu" asp-action="Index">Voir tout le menu →</a>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="menu-grid" style="margin-top:14px">
+                @foreach (var plat in Model)
+                {
+                    <partial name="_PlatCard" model="plat" />
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state" style="margin-top:26px">
+                <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18" /><path d="M5 19a7 7 0 0 1 14 0" /><path d="M12 12V10" /><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none" /></svg></span>
+                <p>Aucun plat disponible pour le moment. Revenez très vite !</p>
+                <a class="btn btn-primary" asp-controller="Menu" asp-action="Index">Consulter le menu</a>
+            </div>
+        }
+    </section>
+
+    <section class="section" id="a-propos" aria-labelledby="a-propos-titre">
+        <div class="about-grid">
+            <div>
+                <p class="eyebrow">À propos</p>
+                <h2 id="a-propos-titre" style="font-size:clamp(26px,3vw,34px); margin:6px 0 12px; line-height:1.18">
+                    Une table chaleureuse, des recettes transmises avec passion
+                </h2>
+                <p class="muted" style="margin:0">
+                    Chez RestaurantManager, nous préparons chaque plat avec des produits frais
+                    et le souci du détail, des entrées aux desserts. Parcourez le menu,
+                    choisissez votre table en toute simplicité et laissez-vous porter
+                    par une cuisine authentique, servie avec le sourire.
+                </p>
+                <ul class="check-list">
+                    <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg></span> Des recettes traditionnelles préparées chaque jour</li>
+                    <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg></span> Un menu varié, des entrées aux desserts</li>
+                    <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5" /></svg></span> Une réservation en ligne simple et immédiate</li>
+                </ul>
+                <div class="hero-actions mt-3">
+                    <a class="btn btn-primary" asp-controller="Reservations" asp-action="Creer">Réserver une table</a>
+                    <a class="btn btn-outline" asp-controller="Menu" asp-action="Index">Découvrir le menu</a>
+                </div>
+            </div>
+            <div class="about-visual">
+                <span class="hero-photo-fallback" style="inset:0; border-radius:26px; position:absolute" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18" /><path d="M5 19a7 7 0 0 1 14 0" /><path d="M12 12V10" /><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none" /></svg></span>
+                <img class="about-img" src="/images/a-propos-restaurant.jpg" alt="L’intérieur chaleureux du restaurant" loading="lazy" onerror="this.remove()" />
+                <div class="about-float">
+                    <strong>Réservation en quelques clics</strong>
+                    <p>Date, heure, nombre de personnes : choisissez parmi les tables disponibles en temps réel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="pourquoi-titre">
+        <div class="section-head centered">
+            <p class="eyebrow">Pourquoi nous choisir</p>
+            <h2 id="pourquoi-titre">Une expérience simple, du menu à la table</h2>
+            <p>Tout est pensé pour vous faire gagner du temps et profiter de l'essentiel : bien manger.</p>
+        </div>
+        <div class="features mt-3">
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 11V9"/><circle cx="12" cy="7" r="1" fill="currentColor"/></svg>
+                </div>
+                <h3>Menu varié</h3>
+                <p>Des plats préparés avec soin, des entrées aux desserts, pour toutes les envies.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                </div>
+                <h3>Réservation facile</h3>
+                <p>Choisissez une date, un horaire et une table disponible en temps réel.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/></svg>
+                </div>
+                <h3>Confirmation rapide</h3>
+                <p>Suivez l'état de votre réservation depuis votre espace client, à tout moment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-titre" style="padding-bottom:26px">
+        <div class="section-head centered">
+            <p class="eyebrow">Informations pratiques</p>
+            <h2 id="contact-titre">Horaires &amp; contact</h2>
+        </div>
+        <div class="info-grid mt-3">
+            <div class="info-card">
+                <h3>Horaires d'ouverture</h3>
+                <ul class="hours-list">
+                    <li><span class="day">Lundi – Vendredi</span><span class="time">11h00 – 23h00</span></li>
+                    <li><span class="day">Samedi</span><span class="time">11h00 – 23h00</span></li>
+                    <li><span class="day">Dimanche</span><span class="time">11h00 – 23h00</span></li>
+                </ul>
+                <p class="muted small" style="margin:14px 0 0">
+                    La réservation en ligne est ouverte à tout moment : votre demande est
+                    enregistrée immédiatement et confirmée par notre équipe.
+                </p>
+            </div>
+            <div class="info-card">
+                <h3>Nous contacter</h3>
+                <p class="muted" style="margin:0 0 18px">
+                    Une question, une occasion spéciale, une demande particulière ?
+                    Réservez votre table en ligne ou créez un compte pour suivre
+                    facilement vos réservations.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" asp-controller="Reservations" asp-action="Creer">Réserver une table</a>
+                    <a class="btn btn-outline" asp-controller="Menu" asp-action="Index">Voir le menu</a>
+                    <a class="btn btn-outline" asp-controller="Home" asp-action="Contact">Nous écrire</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

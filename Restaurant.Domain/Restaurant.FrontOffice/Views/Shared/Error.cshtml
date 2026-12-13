@@ -1,0 +1,15 @@
+﻿@model Restaurant.FrontOffice.Models.ErrorViewModel
+@{ ViewData["Title"] = "Erreur"; }
+
+<div class="container" style="padding-top:44px">
+    <div class="empty-state" style="max-width:640px; margin:0 auto">
+        <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L2.8 20h18.4z" /><path d="M12 10v4.2" /><circle cx="12" cy="17.2" r="0.6" fill="currentColor" stroke="none" /></svg></span>
+        <h1 style="margin:0 0 8px; color:var(--ink)">Erreur</h1>
+        <p>Une erreur est survenue lors du traitement de votre demande.</p>
+        @if (Model?.ShowRequestId == true)
+        {
+            <p class="small muted"><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+        }
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Retour à l'accueil</a>
+    </div>
+</div>

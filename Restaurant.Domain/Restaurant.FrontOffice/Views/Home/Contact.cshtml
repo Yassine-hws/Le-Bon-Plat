@@ -1,0 +1,84 @@
+@model Restaurant.FrontOffice.ViewModels.ContactViewModel
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<div class="container" style="padding-top:44px">
+    <div class="page-header page-title-center">
+        <p class="eyebrow">Nous contacter</p>
+        <h1>Contactez-nous</h1>
+        <p class="muted">Une question sur le menu, une réservation ou un événement ? Écrivez-nous : nous vous répondons dans les meilleurs délais.</p>
+    </div>
+
+    <div class="detail-layout" style="align-items:start">
+        <div style="display:flex; flex-direction:column; gap:20px">
+            <section class="info-card" aria-labelledby="contact-horaires-titre">
+                <h3 id="contact-horaires-titre" style="margin:0 0 14px">
+                    <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg>
+                    Horaires d’ouverture
+                </h3>
+                <ul class="hours-list">
+                    <li><span class="day">Lundi – Vendredi</span><span class="time">11h00 – 23h00</span></li>
+                    <li><span class="day">Samedi</span><span class="time">11h00 – 23h00</span></li>
+                    <li><span class="day">Dimanche</span><span class="time">11h00 – 23h00</span></li>
+                </ul>
+                <p class="muted small" style="margin:14px 0 0">La réservation en ligne est ouverte à tout moment.</p>
+            </section>
+
+            <section class="card" aria-labelledby="contact-liens-titre">
+                <h2 class="card-title" id="contact-liens-titre" style="margin-bottom:8px">Liens rapides</h2>
+                <div class="form-stack" style="gap:10px">
+                    <a class="btn btn-outline" asp-controller="Menu" asp-action="Index">Découvrir le menu</a>
+                    <a class="btn btn-outline" asp-controller="Reservations" asp-action="Creer">Réserver une table</a>
+                    <a class="btn btn-outline" asp-controller="Reservations" asp-action="MesReservations">Mes réservations</a>
+                </div>
+            </section>
+        </div>
+
+        <section class="card" aria-labelledby="contact-form-titre">
+            <h2 class="card-title" id="contact-form-titre">Écrivez-nous un message</h2>
+            <form asp-action="Contact" method="post" class="form-stack">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Nom"></label>
+                        <input asp-for="Nom" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Email"></label>
+                        <input asp-for="Email" class="form-control" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Telephone">Téléphone <span class="muted">(optionnel)</span></label>
+                        <input asp-for="Telephone" class="form-control" autocomplete="tel" />
+                        <span asp-validation-for="Telephone" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Sujet"></label>
+                        <input asp-for="Sujet" class="form-control" placeholder="Ex. : anniversaire, allergie, événement privé…" />
+                        <span asp-validation-for="Sujet" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Message"></label>
+                    <textarea asp-for="Message" class="form-control" rows="6" placeholder="Votre message…"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4z" /></svg>
+                    Envoyer le message
+                </button>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

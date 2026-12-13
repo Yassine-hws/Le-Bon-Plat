@@ -1,0 +1,158 @@
+@model IEnumerable<Restaurant.Domain.Entities.Reservation>
+@using Restaurant.Domain.Enums
+@{
+    ViewData["Title"] = "Mes réservations";
+    var statutFiltre = ViewBag.Statut as StatutReservation?;
+    int pageNum = ViewBag.Page ?? 1;
+    int pageSize = ViewBag.PageSize ?? 20;
+    int totalCount = ViewBag.TotalCount ?? 0;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int pageStart = Math.Max(1, pageNum - 2);
+    int pageEnd = Math.Min(totalPages, pageNum + 2);
+
+    string Libelle(StatutReservation s) => s switch
+    {
+        StatutReservation.EnAttente => "En attente",
+        StatutReservation.Confirmee => "Confirmée",
+        StatutReservation.Annulee => "Annulée",
+        StatutReservation.Terminee => "Terminée",
+        StatutReservation.NonHonoree => "Non honorée",
+        _ => s.ToString()
+    };
+}
+
+<div class="container" style="padding-top:44px">
+    <div class="page-header row-between">
+        <div>
+            <p class="eyebrow">Espace client</p>
+            <h1>Mes réservations</h1>
+            <p class="muted">Consultez et gérez vos réservations.</p>
+        </div>
+        <div class="hero-actions">
+            <a class="btn btn-outline" asp-controller="Menu" asp-action="Index">Découvrir le menu</a>
+            <a class="btn btn-primary" asp-action="Creer">Nouvelle réservation</a>
+        </div>
+    </div>
+
+    <div class="filter-card">
+        <form method="get" asp-action="MesReservations" class="filter-bar">
+            <div class="form-group" style="flex:0 1 300px">
+                <label for="filtre-statut" class="small muted" style="font-weight:600">Statut</label>
+                <select id="filtre-statut" class="form-control" name="statut" aria-label="Filtrer par statut" style="width:100%">
+                    <option value="" selected="@(statutFiltre == null)">Tous les statuts</option>
+                    @foreach (var s in Enum.GetValues<StatutReservation>())
+                    {
+                        <option value="@s" selected="@(statutFiltre == s)">@Libelle(s)</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filtre-pageSize" class="small muted" style="font-weight:600">Affichage</label>
+                <select id="filtre-pageSize" class="form-control" name="pageSize" aria-label="Éléments par page">
+                    @foreach (var size in new[] { 10, 20, 50 })
+                    {
+                        <option value="@size" selected="@(pageSize == size)">@size par page</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-end">Filtrer</button>
+            <a class="chip" asp-action="MesReservations" style="align-self:flex-end">Réinitialiser</a>
+        </form>
+    </div>
+
+    <p class="results-info">@totalCount résultat(s) — page @pageNum / @totalPages</p>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></svg></span>
+            <p>Vous n'avez pas encore de réservation.</p>
+            <a class="btn btn-primary" asp-action="Creer">Réserver une table</a>
+        </div>
+    }
+    else
+    {
+        <div class="resa-grid">
+            @foreach (var r in Model)
+            {
+                <article class="resa-card">
+                    <div class="resa-card-top">
+                        <div>
+                            <span class="resa-num">Réservation n° @r.Id</span>
+                            <p class="resa-date">@r.DateReservation.ToString("dd/MM/yyyy")</p>
+                        </div>
+                        <span class="status status-@r.Statut.ToString().ToLower()">@Libelle(r.Statut)</span>
+                    </div>
+                    <dl class="resa-infos">
+                        <div class="info-row"><dt>Horaire</dt><dd>@r.HeureDebut.ToString(@"hh\:mm") - @r.HeureFin.ToString(@"hh\:mm")</dd></div>
+                        <div class="info-row"><dt>Table</dt><dd>@r.TableRestaurant?.Numero</dd></div>
+                        @if (!string.IsNullOrWhiteSpace(r.TableRestaurant?.Zone))
+                        {
+                            <div class="info-row"><dt>Zone</dt><dd>@r.TableRestaurant.Zone</dd></div>
+                        }
+                        <div class="info-row"><dt>Personnes</dt><dd>@r.NombrePersonnes</dd></div>
+                    </dl>
+                    <div class="resa-card-foot">
+                        <span class="resa-actions">
+                            <a class="btn btn-primary btn-small" asp-action="Details" asp-route-id="@r.Id">Détails</a>
+                            @if (r.Statut == StatutReservation.EnAttente || r.Statut == StatutReservation.Confirmee)
+                            {
+                                <form asp-action="Annuler" asp-route-id="@r.Id" method="post" class="inline-form" onsubmit="return confirm('Confirmer l\'annulation de cette réservation ?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-small">Annuler</button>
+                                </form>
+                            }
+                        </span>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+
+    <nav aria-label="Pagination" class="pagination-nav">
+        @if (pageNum > 1)
+        {
+            <a class="page-link arrow" aria-label="Page précédente" asp-action="MesReservations" asp-route-statut="@statutFiltre" asp-route-page="@(pageNum - 1)" asp-route-pageSize="@pageSize"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L8 12l6.5 7" /></svg></a>
+        }
+        else
+        {
+            <span class="page-link arrow btn disabled" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L8 12l6.5 7" /></svg></span>
+        }
+        @if (pageStart > 1)
+        {
+            <a class="page-link" asp-action="MesReservations" asp-route-statut="@statutFiltre" asp-route-page="1" asp-route-pageSize="@pageSize">1</a>
+            @if (pageStart > 2)
+            {
+                <span class="page-ellipsis" aria-hidden="true">…</span>
+            }
+        }
+        @for (int p = pageStart; p <= pageEnd; p++)
+        {
+            if (p == pageNum)
+            {
+                <span class="page-link current" aria-current="page">@p</span>
+            }
+            else
+            {
+                <a class="page-link" asp-action="MesReservations" asp-route-statut="@statutFiltre" asp-route-page="@p" asp-route-pageSize="@pageSize">@p</a>
+            }
+        }
+        @if (pageEnd < totalPages)
+        {
+            @if (pageEnd < totalPages - 1)
+            {
+                <span class="page-ellipsis" aria-hidden="true">…</span>
+            }
+            <a class="page-link" asp-action="MesReservations" asp-route-statut="@statutFiltre" asp-route-page="@totalPages" asp-route-pageSize="@pageSize">@totalPages</a>
+        }
+        @if (pageNum < totalPages)
+        {
+            <a class="page-link arrow" aria-label="Page suivante" asp-action="MesReservations" asp-route-statut="@statutFiltre" asp-route-page="@(pageNum + 1)" asp-route-pageSize="@pageSize"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7" /></svg></a>
+        }
+        else
+        {
+            <span class="page-link arrow btn disabled" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7" /></svg></span>
+        }
+    </nav>
+    <p class="pagination-meta">Page @pageNum sur @totalPages — @totalCount réservation(s)</p>
+</div>

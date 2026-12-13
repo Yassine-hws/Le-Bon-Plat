@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="Restaurant.BackOffice.Controls.PaginationBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="0,8,0,0">
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+            <TextBlock Text="Éléments par page :" Foreground="#544034" FontSize="12" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbPageSize" Width="70" Margin="6,0,0,0" SelectionChanged="CmbPageSize_SelectionChanged">
+                <ComboBoxItem Content="10" Tag="10"/>
+                <ComboBoxItem Content="20" Tag="20" IsSelected="True"/>
+                <ComboBoxItem Content="50" Tag="50"/>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button x:Name="BtnPrev" Content="Précédent" Click="BtnPrev_Click" Style="{StaticResource NeutralButton}" Margin="0,0,8,0" Padding="12,6"/>
+            <TextBlock x:Name="TxtPageInfo" Foreground="#544034" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <Button x:Name="BtnNext" Content="Suivant" Click="BtnNext_Click" Style="{StaticResource NeutralButton}" Padding="12,6"/>
+        </StackPanel>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,137 @@
+<UserControl x:Class="Restaurant.BackOffice.Views.PaiementsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Restaurant.BackOffice.Controls"
+             xmlns:conv="clr-namespace:Restaurant.BackOffice.Converters">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" MinHeight="180"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,0,0,12">
+            <WrapPanel VerticalAlignment="Bottom">
+                <StackPanel Width="170" Margin="0,0,10,0">
+                    <TextBlock Text="N° commande" FontSize="12" Foreground="#544034"/>
+                    <TextBox x:Name="TxtFiltreCommande" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Width="180" Margin="0,0,10,0">
+                    <TextBlock Text="Client" FontSize="12" Foreground="#544034"/>
+                    <TextBox x:Name="TxtFiltreClient" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Width="150" Margin="0,0,10,0">
+                    <TextBlock Text="Date" FontSize="12" Foreground="#544034"/>
+                    <DatePicker x:Name="DpFiltreDate" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Width="150" Margin="0,0,10,0">
+                    <TextBlock Text="Moyen" FontSize="12" Foreground="#544034"/>
+                    <ComboBox x:Name="CmbFiltreMoyen" Margin="0,4,0,0" DisplayMemberPath="Label" SelectedValuePath="Value"/>
+                </StackPanel>
+                <StackPanel Width="150" Margin="0,0,10,0">
+                    <TextBlock Text="Statut" FontSize="12" Foreground="#544034"/>
+                    <ComboBox x:Name="CmbFiltreStatut" Margin="0,4,0,0" DisplayMemberPath="Label" SelectedValuePath="Value"/>
+                </StackPanel>
+                <Button Content="Rechercher" Click="Rechercher_Click" Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,8,0" Height="34"/>
+                <Button Content="Réinitialiser" Click="Reinitialiser_Click" Style="{StaticResource SecondaryButton}" VerticalAlignment="Bottom" Margin="0,0,8,0" Height="34"/>
+                <Button Content="Actualiser" Click="Refresh_Click" Style="{StaticResource SecondaryButton}" VerticalAlignment="Bottom" Height="34"/>
+            </WrapPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <TextBlock Text="Liste des paiements" FontSize="16" FontWeight="SemiBold" Foreground="#30221B" DockPanel.Dock="Left"/>
+                    <TextBlock x:Name="TxtCount" Foreground="#806C5D" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                </DockPanel>
+                <controls:PaginationBar x:Name="Pager" DockPanel.Dock="Bottom"/>
+                <DataGrid x:Name="GridPaiements" SelectionChanged="GridPaiements_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Id" Binding="{Binding Id}" Width="55"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="N° paiement" Binding="{Binding NumeroPaiement}" Width="100"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="N° commande" Binding="{Binding NumeroCommande}" Width="100"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Client" Binding="{Binding ClientNom}" Width="170"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Montant (DH)" Binding="{Binding MontantAffiche}" Width="100"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Date" Binding="{Binding DateAffiche}" Width="140"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Moyen" Binding="{Binding MoyenAffiche}" Width="120"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Statut" Binding="{Binding StatutAffiche}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,12,0,0">
+            <DockPanel>
+            <Border DockPanel.Dock="Bottom" BorderBrush="#E9D5C1" BorderThickness="0,1,0,0" Padding="0,6,0,0" Margin="0,4,0,0">
+                <StackPanel>
+                    <WrapPanel>
+                        <Button Content="Enregistrer le paiement" Click="Ajouter_Click" Style="{StaticResource PrimaryButton}"/>
+                        <Button Content="Modifier le paiement" Click="Modifier_Click" Style="{StaticResource SecondaryButton}"/>
+                        <Button Content="Annuler le paiement" Click="Annuler_Click" Style="{StaticResource DangerButton}"/>
+                        <Button Content="Consulter la sélection" Click="Consulter_Click" Style="{StaticResource SecondaryButton}"/>
+                        <Button Content="Vider le formulaire" Click="Vider_Click" Style="{StaticResource NeutralButton}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          MaxHeight="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=ActualHeight, Converter={StaticResource FormMaxHeightConverter}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Détails / enregistrement du paiement" FontSize="16" FontWeight="SemiBold" Foreground="#30221B" Margin="0,0,0,8"/>
+                    <TextBlock x:Name="TxtMessage" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,0,0,8" FontSize="13"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Commande *" FontSize="12" Foreground="#544034"/>
+                            <ComboBox x:Name="CmbCommande" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,4,0,0" SelectionChanged="CmbCommande_SelectionChanged"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1">
+                            <TextBlock Text="Montant (DH) *" FontSize="12" Foreground="#544034"/>
+                            <TextBox x:Name="TxtMontant" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Date du paiement *" FontSize="12" Foreground="#544034"/>
+                            <DatePicker x:Name="DpDatePaiement" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1">
+                            <TextBlock Text="Moyen de paiement *" FontSize="12" Foreground="#544034"/>
+                            <ComboBox x:Name="CmbMoyen" DisplayMemberPath="Label" SelectedValuePath="Value" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Margin="0,10,0,0">
+                        <TextBlock Text="Statut du paiement" FontSize="12" Foreground="#544034"/>
+                        <ComboBox x:Name="CmbStatut" DisplayMemberPath="Label" SelectedValuePath="Value" Margin="0,4,0,0" Width="260" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                    <TextBlock Text="Les paiements déjà payés ne sont pas modifiables. Les paiements annulés ne sont pas comptabilisés dans le montant payé. Aucun paiement n'est supprimé physiquement." Foreground="#806C5D" FontSize="11" Margin="0,8,0,4" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Border Grid.Column="1" BorderBrush="#F0E0CC" BorderThickness="1,0,0,0" Padding="16,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Résumé financier (commande)" FontSize="14" FontWeight="SemiBold" Foreground="#30221B" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="TxtSoldeCommande" Text="N° commande : -" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtSoldeClient" Text="Client : -" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtSoldeDate" Text="Date commande : -" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtSoldeTotal" Text="Total commande : -" Margin="0,0,0,4" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="TxtSoldePaye" Text="Total déjà payé : -" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="TxtSoldeRestant" Text="Montant restant : -" Margin="0,0,0,4" FontWeight="SemiBold" Foreground="#AD5735"/>
+                        <TextBlock x:Name="TxtSoldeEtat" Text="État : -" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

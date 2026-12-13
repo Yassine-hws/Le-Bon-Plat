@@ -1,0 +1,25 @@
+﻿## .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.log
+
+## Build
+**/bin/
+**/obj/
+
+## Secrets / local config
+appsettings.Development.json
+**/appsettings.Development.json
+*.pfx
+# Ne jamais committer de secrets réels : utiliser appsettings.example.json comme modèle
+# (les appsettings.json versionnés ne contiennent que la connexion locale de développement, sans mot de passe)
+
+## OS
+Thumbs.db
+.DS_Store

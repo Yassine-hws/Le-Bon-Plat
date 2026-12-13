@@ -1,0 +1,53 @@
+﻿@model Restaurant.Domain.Entities.Reservation
+@using Restaurant.Domain.Enums
+@{
+    ViewData["Title"] = "Détails réservation";
+    string Libelle(StatutReservation s) => s switch
+    {
+        StatutReservation.EnAttente => "En attente",
+        StatutReservation.Confirmee => "Confirmée",
+        StatutReservation.Annulee => "Annulée",
+        StatutReservation.Terminee => "Terminée",
+        StatutReservation.NonHonoree => "Non honorée",
+        _ => s.ToString()
+    };
+}
+
+<div class="container" style="padding-top:36px; max-width:860px">
+    <a class="link back-link" asp-action="MesReservations">← Mes réservations</a>
+    <div class="page-header row-between" style="align-items:center">
+        <div>
+            <p class="eyebrow">Espace client</p>
+            <h1>Réservation #@Model.Id</h1>
+        </div>
+        <span class="status status-@Model.Statut.ToString().ToLower()">@Libelle(Model.Statut)</span>
+    </div>
+
+    <div class="detail-card">
+        <dl class="detail-grid">
+            <div><dt>Date</dt><dd>@Model.DateReservation.ToString("dd/MM/yyyy")</dd></div>
+            <div><dt>Heure</dt><dd>@Model.HeureDebut.ToString(@"hh\:mm") - @Model.HeureFin.ToString(@"hh\:mm")</dd></div>
+            <div><dt>Table</dt><dd>@Model.TableRestaurant?.Numero (@Model.TableRestaurant?.Capacite personnes)</dd></div>
+            <div><dt>Nombre de personnes</dt><dd>@Model.NombrePersonnes</dd></div>
+            <div><dt>Statut</dt><dd><span class="status status-@Model.Statut.ToString().ToLower()">@Libelle(Model.Statut)</span></dd></div>
+            <div><dt>Code vérification</dt><dd class="mono">@Model.CodeVerification</dd></div>
+        </dl>
+        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+        {
+            <div class="alert alert-info" style="margin-bottom:0">
+                <strong>Note :</strong> @Model.Notes
+            </div>
+        }
+        <div class="actions-row">
+            <a class="btn btn-outline" asp-action="TelechargerPdf" asp-route-id="@Model.Id">Télécharger le bon (PDF)</a>
+            @if (Model.Statut == StatutReservation.EnAttente || Model.Statut == StatutReservation.Confirmee)
+            {
+                <form asp-action="Annuler" asp-route-id="@Model.Id" method="post" class="inline-form" onsubmit="return confirm('Confirmer l\'annulation de cette réservation ?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Annuler la réservation</button>
+                </form>
+            }
+            <a class="btn btn-secondary" asp-action="MesReservations">Toutes mes réservations</a>
+        </div>
+    </div>
+</div>

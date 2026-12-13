@@ -1,0 +1,51 @@
+@model Restaurant.FrontOffice.ViewModels.ChangerMotDePasseViewModel
+@{ ViewData["Title"] = "Changer mon mot de passe"; }
+
+<div class="container">
+    <div class="auth-layout">
+        <div class="auth-side">
+            <span class="hero-pill">Sécurité</span>
+            <h2>Premier accès : protégez votre compte</h2>
+            <p>Choisissez un nouveau mot de passe personnel pour continuer vers votre espace client en toute sécurité.</p>
+            <div class="auth-side-actions">
+                <a class="btn btn-outline btn-small" asp-controller="Menu" asp-action="Index">Découvrir le menu</a>
+            </div>
+        </div>
+        <div class="auth-main">
+            <h1>Changer mon mot de passe</h1>
+            <p class="muted" style="margin:0 0 18px">Pour votre sécurité, ce changement est obligatoire lors de votre premier accès avec le mot de passe fourni par l'administrateur.</p>
+            <div class="alert alert-info" style="margin-bottom:20px">
+                Utilisez un mot de passe que vous seul connaissez, puis confirmez-le ci-dessous.
+            </div>
+            <form asp-action="ChangerMotDePasse" method="post" class="form-stack">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="AncienMotDePasse"></label>
+                    <input asp-for="AncienMotDePasse" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="AncienMotDePasse" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="NouveauMotDePasse"></label>
+                    <input asp-for="NouveauMotDePasse" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="NouveauMotDePasse" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ConfirmerMotDePasse"></label>
+                    <input asp-for="ConfirmerMotDePasse" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmerMotDePasse" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Valider le nouveau mot de passe</button>
+            </form>
+            <form asp-action="Deconnexion" method="post" class="mt-2">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-secondary btn-block">Se déconnecter</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

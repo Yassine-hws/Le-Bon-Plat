@@ -1,0 +1,144 @@
+@model Restaurant.FrontOffice.ViewModels.MonCompteViewModel
+@{
+    ViewData["Title"] = "Mon compte";
+    var nomComplet = $"{Model.Prenom} {Model.Nom}".Trim();
+    var initialePrenom = string.IsNullOrWhiteSpace(Model.Prenom) ? string.Empty : Model.Prenom.Trim()[0].ToString();
+    var initialeNom = string.IsNullOrWhiteSpace(Model.Nom) ? string.Empty : Model.Nom.Trim()[0].ToString();
+    var initiales = (initialePrenom + initialeNom).ToUpperInvariant();
+    var roleLibelle = Model.Roles.Contains("Client") ? "Compte client" : string.Join(", ", Model.Roles);
+}
+
+<div class="container" style="padding-top:44px; max-width:980px">
+    <div class="page-header">
+        <p class="eyebrow">Espace client</p>
+        <h1>Mon compte</h1>
+        <p class="muted">Retrouvez votre identité, vos informations et l'accès à vos réservations.</p>
+    </div>
+
+    @if (Model.MustChangePassword)
+    {
+        <div class="alert alert-info">
+            <strong>Changement de mot de passe obligatoire :</strong> pour sécuriser votre compte,
+            définissez un nouveau mot de passe personnel dans la section « Sécurité » ci-dessous.
+        </div>
+    }
+
+    <section class="card profile-head" aria-label="Identité du client">
+        <span class="profile-avatar" aria-hidden="true">@initiales</span>
+        <div class="profile-head-text">
+            <h2 style="margin:0 0 4px">@nomComplet</h2>
+            <p class="muted" style="margin:0">
+                <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+                @Model.Email
+            </p>
+            @if (!string.IsNullOrEmpty(roleLibelle))
+            {
+                <p style="margin:8px 0 0"><span class="badge">@roleLibelle</span></p>
+            }
+        </div>
+    </section>
+
+    <div class="profile-grid mt-3">
+        <section class="card" aria-labelledby="infos-perso-titre">
+            <h2 class="card-title" id="infos-perso-titre" style="margin-bottom:8px">Informations personnelles</h2>
+            <dl class="detail-facts" style="margin:10px 0 0">
+                <div class="fact"><dt>Nom</dt><dd>@Model.Nom</dd></div>
+                <div class="fact"><dt>Prénom</dt><dd>@Model.Prenom</dd></div>
+                <div class="fact"><dt>Email</dt><dd>@Model.Email</dd></div>
+                <div class="fact">
+                    <dt>Téléphone</dt>
+                    <dd>@(string.IsNullOrWhiteSpace(Model.Telephone) ? "Non renseigné" : Model.Telephone)</dd>
+                </div>
+            </dl>
+            <p class="muted small" style="margin:14px 0 0">
+                La modification de ces informations n’est pas encore disponible sur le site :
+                contactez le restaurant si une correction est nécessaire.
+            </p>
+        </section>
+
+        <section class="card" aria-labelledby="securite-titre">
+            <h2 class="card-title" id="securite-titre" style="margin-bottom:8px">Sécurité</h2>
+            <p class="muted" style="margin:0 0 18px">
+                @(Model.MustChangePassword
+                    ? "Première connexion avec le mot de passe fourni : définissez dès maintenant votre mot de passe personnel."
+                    : "Gardez votre compte protégé en choisissant un mot de passe que vous seul connaissez.")
+            </p>
+            <a class="btn btn-primary" asp-action="ChangerMotDePasse">
+                <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+                @(Model.MustChangePassword ? "Définir mon nouveau mot de passe" : "Modifier mon mot de passe")
+            </a>
+            <p class="form-help" style="margin:12px 0 0">Vous serez redirigé vers la page sécurisée de changement de mot de passe.</p>
+        </section>
+    </div>
+
+    <section class="card mt-3" aria-labelledby="messages-titre">
+        <div class="row-between" style="align-items:flex-end">
+            <div>
+                <h2 class="card-title" id="messages-titre" style="margin-bottom:2px">Mes messages envoyés</h2>
+                <p class="muted small" style="margin:0">Messages envoyés depuis le formulaire de contact avec votre email, et réponses du restaurant.</p>
+            </div>
+            <a class="btn btn-outline btn-small" asp-controller="Home" asp-action="Contact">Écrire un message</a>
+        </div>
+
+        @if (Model.MessagesEnvoyes.Count == 0)
+        {
+            <p class="muted" style="margin:16px 0 0">Vous n’avez envoyé aucun message pour le moment.</p>
+        }
+        else
+        {
+            <div style="display:flex; flex-direction:column; gap:14px; margin-top:16px">
+                @foreach (var message in Model.MessagesEnvoyes)
+                {
+                    <article style="border:1px solid var(--border-soft); border-radius:14px; padding:16px 18px; background:var(--cream-bg)">
+                        <div class="row-between" style="align-items:center">
+                            <strong>@message.Sujet</strong>
+                        </div>
+                        <p class="muted small" style="margin:4px 0 8px">Envoyé le @message.DateReception.ToString("dd/MM/yyyy à HH:mm")</p>
+                        <p style="margin:0; white-space:pre-line">@message.Message</p>
+                        @if (!string.IsNullOrWhiteSpace(message.Reponse))
+                        {
+                            <div style="margin-top:12px; background:var(--peach); border:1px solid var(--border); border-radius:12px; padding:12px 16px">
+                                <p style="margin:0">
+                                    <strong>Réponse du restaurant</strong>
+                                    @if (message.DateReponse.HasValue)
+                                    {
+                                        <span class="muted small">— @message.DateReponse.Value.ToString("dd/MM/yyyy à HH:mm")</span>
+                                    }
+                                </p>
+                                <p style="margin:6px 0 0; white-space:pre-line">@message.Reponse</p>
+                            </div>
+                        }
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="card mt-3" aria-labelledby="nav-perso-titre">
+        <h2 class="card-title" id="nav-perso-titre" style="margin-bottom:6px">Navigation personnelle</h2>
+        <div class="profile-links">
+            <a asp-controller="Reservations" asp-action="MesReservations">
+                <span>
+                    <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
+                    Mes réservations et historique
+                </span>
+                <span class="badge">@Model.NombreReservations réservation(s)</span>
+            </a>
+            <a asp-controller="Reservations" asp-action="Creer">
+                <span>
+                    <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></svg>
+                    Nouvelle réservation
+                </span>
+                <svg class="icon profile-link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7" /></svg>
+            </a>
+            <a asp-controller="Menu" asp-action="Index">
+                <span>
+                    <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18" /><path d="M5 19a7 7 0 0 1 14 0" /><path d="M12 12V10" /><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none" /></svg>
+                    Découvrir le menu
+                </span>
+                <svg class="icon profile-link-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7" /></svg>
+            </a>
+        </div>
+        <p class="muted small" style="margin:12px 0 0">Le détail et le téléchargement du bon (PDF) de chaque réservation se font depuis « Mes réservations ».</p>
+    </section>
+</div>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 272" role="img" aria-label="Le Bon Plat">
+  <!-- Logo « Le Bon Plat » : cloche terracotta, fourchette et cuillère en réserve crème -->
+  <rect x="301" y="18" width="18" height="16" fill="#CE6A45"/>
+  <rect x="288" y="6" width="44" height="19" rx="9.5" fill="#CE6A45"/>
+  <path d="M176 154 C176 80 236 36 320 36 C404 36 464 80 464 154 Z" fill="#CE6A45"/>
+  <rect x="148" y="162" width="344" height="15" rx="7.5" fill="#CE6A45"/>
+  <!-- reflet sur la cloche -->
+  <path d="M208 140 C210 98 232 66 264 50 C236 72 223 104 221 140 Z" fill="#FFF9F0"/>
+  <!-- fourchette -->
+  <g transform="translate(293 96) rotate(40)" stroke="#FFF9F0" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M-16 -32 V-8 M-5.5 -32 V-8 M5.5 -32 V-8 M16 -32 V-8"/>
+    <path d="M-16 -8 C-16 3 -7 6 0 6 C7 6 16 3 16 -8"/>
+    <path d="M0 6 V40"/>
+  </g>
+  <!-- cuillère -->
+  <g transform="translate(352 102) rotate(40)" fill="none">
+    <ellipse cx="0" cy="-20" rx="14" ry="21" fill="#FFF9F0"/>
+    <path d="M0 0 V40" stroke="#FFF9F0" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="242" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="67" fill="#2B211B">Le Bon Plat</text>
+</svg>

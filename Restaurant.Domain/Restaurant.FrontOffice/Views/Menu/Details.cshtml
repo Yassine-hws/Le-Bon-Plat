@@ -1,0 +1,62 @@
+﻿@model Restaurant.Domain.Entities.Plat
+@{
+    ViewData["Title"] = Model.Nom;
+    var initiales = string.Concat(
+        Model.Nom.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(mot => char.ToUpper(mot[0])));
+}
+
+<div class="container" style="padding-top:36px">
+    <a class="link back-link" asp-action="Index">← Retour au menu</a>
+
+    <div class="detail-layout">
+        <div>
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <span class="plat-detail-placeholder" aria-hidden="true" style="display:none"></span>
+                <img class="plat-detail-img" src="@Model.ImageUrl" alt="@Model.Nom" onerror="this.outerHTML='<div class=plat-detail-placeholder><span>@initiales</span><span class=small>Aucune image disponible</span></div>'" />
+            }
+            else
+            {
+                <div class="plat-detail-placeholder">
+                    <span>@initiales</span>
+                    <span class="small">Aucune image disponible</span>
+                </div>
+            }
+        </div>
+
+        <div class="card">
+            <span class="badge">@Model.Categorie?.Nom</span>
+            <h1 style="margin:12px 0 10px; font-size:clamp(28px,3.2vw,37px); line-height:1.15">@Model.Nom</h1>
+            <p class="lead" style="margin:0; color:var(--ink-soft)">@Model.Description</p>
+
+            <p class="price big">@Model.Prix.ToString("0.00") DH</p>
+
+            <dl class="detail-facts">
+                <div class="fact">
+                    <dt>Catégorie</dt>
+                    <dd>@Model.Categorie?.Nom</dd>
+                </div>
+                <div class="fact">
+                    <dt>Disponibilité</dt>
+                    <dd>
+                        @if (Model.EstDisponible)
+                        {
+                            <span class="badge badge-ok">Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warn">Indisponible</span>
+                        }
+                    </dd>
+                </div>
+            </dl>
+
+            <div class="actions-row">
+                <a class="btn btn-primary" asp-controller="Reservations" asp-action="Creer">Réserver une table</a>
+                <a class="btn btn-outline" asp-action="Index">Retour au menu</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿@model Restaurant.FrontOffice.ViewModels.ConnexionViewModel
+@{ ViewData["Title"] = "Connexion"; }
+
+<div class="container">
+    <div class="auth-layout">
+        <div class="auth-side">
+            <span class="hero-pill">Espace client</span>
+            <h2>Bon retour parmi nous</h2>
+            <p>Accédez à votre espace client pour retrouver vos réservations, les suivre en temps réel et télécharger vos bons.</p>
+            <div class="auth-side-actions">
+                <a class="btn btn-primary btn-small" asp-controller="Menu" asp-action="Index">Découvrir le menu</a>
+                <a class="btn btn-outline btn-small" asp-controller="Reservations" asp-action="Creer">Réserver</a>
+            </div>
+        </div>
+        <div class="auth-main">
+            <h1>Connexion</h1>
+            <p class="muted" style="margin:0 0 20px">Accédez à votre espace client.</p>
+            <form asp-action="Connexion" method="post" class="form-stack">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="MotDePasse">Mot de passe</label>
+                    <input asp-for="MotDePasse" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="MotDePasse" class="text-danger"></span>
+                </div>
+                <div class="form-group form-check">
+                    <label><input asp-for="SeSouvenir" /> Se souvenir de moi</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+            </form>
+            <p class="auth-alt">Pas encore de compte ? <a asp-action="Inscription">Créer un compte</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}

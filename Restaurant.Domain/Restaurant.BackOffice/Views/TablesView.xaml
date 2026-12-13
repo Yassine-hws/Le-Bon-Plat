@@ -1,0 +1,112 @@
+<UserControl x:Class="Restaurant.BackOffice.Views.TablesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Restaurant.BackOffice.Controls"
+             xmlns:conv="clr-namespace:Restaurant.BackOffice.Converters">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" MinHeight="180"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Filtres / recherche -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,0,0,12">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Bottom">
+                    <StackPanel Width="180" Margin="0,0,12,0">
+                        <TextBlock Text="Rechercher par numéro" FontSize="12" Foreground="#544034"/>
+                        <TextBox x:Name="TxtRecherche" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="140" Margin="0,0,12,0">
+                        <TextBlock Text="Capacité min." FontSize="12" Foreground="#544034"/>
+                        <TextBox x:Name="TxtFiltreCapacite" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Width="160" Margin="0,0,12,0">
+                        <TextBlock Text="Disponibilité" FontSize="12" Foreground="#544034"/>
+                        <ComboBox x:Name="CmbFiltreActif" Margin="0,4,0,0" SelectedIndex="0">
+                            <ComboBoxItem Content="Toutes" Tag="all"/>
+                            <ComboBoxItem Content="Actives" Tag="active"/>
+                            <ComboBoxItem Content="Inactives" Tag="inactive"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <Button Content="Rechercher" Click="Rechercher_Click" Style="{StaticResource PrimaryButton}" VerticalAlignment="Bottom" Margin="0,0,8,0" Height="34"/>
+                    <Button Content="Réinitialiser" Click="ReinitialiserFiltres_Click" Style="{StaticResource SecondaryButton}" VerticalAlignment="Bottom" Height="34"/>
+                </StackPanel>
+                <Button Content="Actualiser" Click="Refresh_Click" Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Height="34" DockPanel.Dock="Right"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Liste -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <TextBlock Text="Liste des tables" FontSize="16" FontWeight="SemiBold" Foreground="#30221B" DockPanel.Dock="Left"/>
+                    <TextBlock x:Name="TxtCount" Foreground="#806C5D" FontSize="12" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                </DockPanel>
+                <controls:PaginationBar x:Name="Pager" DockPanel.Dock="Bottom"/>
+                <DataGrid x:Name="GridTables" SelectionChanged="GridTables_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Id" Binding="{Binding Id}" Width="60"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Numéro" Binding="{Binding Numero}" Width="120"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Capacité" Binding="{Binding Capacite}" Width="100"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Zone" Binding="{Binding Zone}" Width="150"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Description" Binding="{Binding Description}" Width="*"/>
+                        <DataGridTextColumn ElementStyle="{StaticResource GridFirstCellTextStyle}" Header="Active" Binding="{Binding StatutAffiche}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+        <!-- Formulaire -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#E9D5C1" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,12,0,0">
+            <DockPanel>
+            <Border DockPanel.Dock="Bottom" BorderBrush="#E9D5C1" BorderThickness="0,1,0,0" Padding="0,6,0,0" Margin="0,4,0,0">
+                <StackPanel>
+                    <WrapPanel>
+                        <Button Content="Ajouter" Click="Ajouter_Click" Style="{StaticResource PrimaryButton}"/>
+                        <Button Content="Modifier" Click="Modifier_Click" Style="{StaticResource SecondaryButton}"/>
+                        <Button Content="Activer / Désactiver" Click="ToggleActif_Click" Style="{StaticResource SecondaryButton}"/>
+                        <Button Content="Supprimer" Click="Supprimer_Click" Style="{StaticResource DangerButton}"/>
+                        <Button Content="Vider le formulaire" Click="Vider_Click" Style="{StaticResource SecondaryButton}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                          MaxHeight="{Binding RelativeSource={RelativeSource AncestorType=UserControl}, Path=ActualHeight, Converter={StaticResource FormMaxHeightConverter}}">
+            <StackPanel>
+                <TextBlock Text="Détails de la table" FontSize="16" FontWeight="SemiBold" Foreground="#30221B" Margin="0,0,0,10"/>
+                <TextBlock x:Name="TxtMessage" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,0,0,10" FontSize="13"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock Text="Numéro *" FontSize="12" Foreground="#544034"/>
+                        <TextBox x:Name="TxtNumero"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Text="Capacité *" FontSize="12" Foreground="#544034"/>
+                        <TextBox x:Name="TxtCapacite"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                        <TextBlock Text="Zone" FontSize="12" Foreground="#544034"/>
+                        <TextBox x:Name="TxtZone"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3">
+                        <TextBlock Text="Description" FontSize="12" Foreground="#544034"/>
+                        <TextBox x:Name="TxtDescription"/>
+                    </StackPanel>
+                </Grid>
+                <CheckBox x:Name="ChkActive" Content="Table active" IsChecked="True" Margin="0,0,0,12" Foreground="#544034"/>
+                <TextBlock Text="* Champs obligatoires. La suppression est possible uniquement si la table n'a aucune réservation historique." Foreground="#806C5D" FontSize="12" Margin="0,0,0,4" TextWrapping="Wrap"/>
+
+            </StackPanel>
+            </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

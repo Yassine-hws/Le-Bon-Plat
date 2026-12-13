@@ -1,0 +1,115 @@
+@model IEnumerable<Restaurant.Domain.Entities.Plat>
+@{
+    ViewData["Title"] = "Notre menu";
+    var categories = ViewBag.Categories as List<Restaurant.Domain.Entities.Categorie> ?? new();
+    int? selectedCat = ViewBag.CategorieId as int?;
+    var recherche = ViewBag.Recherche as string ?? string.Empty;
+    int pageNum = ViewBag.Page ?? 1;
+    int pageSize = ViewBag.PageSize ?? 20;
+    int totalCount = ViewBag.TotalCount ?? 0;
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int pageStart = Math.Max(1, pageNum - 2);
+    int pageEnd = Math.Min(totalPages, pageNum + 2);
+}
+
+<div class="container" style="padding-top:44px">
+    <div class="page-header page-title-center">
+        <p class="eyebrow">Notre carte</p>
+        <h1>Notre menu</h1>
+        <p class="muted">Goûtez l'authenticité transmise de génération en génération, préparée chaque jour avec des produits frais.</p>
+    </div>
+
+    <div class="filter-card">
+        <form method="get" asp-action="Index" class="filter-bar" role="search">
+            <div class="search-field">
+                <input class="form-control" type="search" name="recherche" value="@recherche" placeholder="Rechercher un plat…" aria-label="Rechercher un plat" />
+            </div>
+            <input type="hidden" name="categorieId" value="@selectedCat" />
+            <select class="form-control" name="pageSize" aria-label="Éléments par page">
+                @foreach (var size in new[] { 10, 20, 50 })
+                {
+                    <option value="@size" selected="@(pageSize == size)">@size par page</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-primary">Rechercher</button>
+            <a class="chip" asp-action="Index">Réinitialiser</a>
+        </form>
+    </div>
+
+    <div class="chips-bar" aria-label="Filtrer par catégorie">
+        <a class="chip @(selectedCat == null ? "active" : "")" asp-action="Index" asp-route-recherche="@recherche" asp-route-pageSize="@pageSize">Toutes</a>
+        @foreach (var c in categories)
+        {
+            <a class="chip @(selectedCat == c.Id ? "active" : "")" asp-action="Index" asp-route-categorieId="@c.Id" asp-route-recherche="@recherche" asp-route-pageSize="@pageSize">@c.Nom</a>
+        }
+    </div>
+
+    <p class="results-info">@totalCount résultat(s) — page @pageNum / @totalPages</p>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18" /><path d="M5 19a7 7 0 0 1 14 0" /><path d="M12 12V10" /><circle cx="12" cy="8" r="1.1" fill="currentColor" stroke="none" /></svg></span>
+            <p>Aucun plat disponible pour le moment.</p>
+            <a class="btn btn-primary" asp-controller="Reservations" asp-action="Creer">Réserver une table</a>
+        </div>
+    }
+    else
+    {
+        <div class="menu-grid" style="margin-top:14px">
+            @foreach (var plat in Model)
+            {
+                <partial name="_PlatCard" model="plat" />
+            }
+        </div>
+    }
+
+    <nav aria-label="Pagination" class="pagination-nav">
+        @if (pageNum > 1)
+        {
+            <a class="page-link arrow" aria-label="Page précédente" asp-action="Index" asp-route-categorieId="@selectedCat" asp-route-recherche="@recherche" asp-route-page="@(pageNum - 1)" asp-route-pageSize="@pageSize"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L8 12l6.5 7" /></svg></a>
+        }
+        else
+        {
+            <span class="page-link arrow btn disabled" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L8 12l6.5 7" /></svg></span>
+        }
+
+        @if (pageStart > 1)
+        {
+            <a class="page-link" asp-action="Index" asp-route-categorieId="@selectedCat" asp-route-recherche="@recherche" asp-route-page="1" asp-route-pageSize="@pageSize">1</a>
+            @if (pageStart > 2)
+            {
+                <span class="page-ellipsis" aria-hidden="true">…</span>
+            }
+        }
+        @for (int p = pageStart; p <= pageEnd; p++)
+        {
+            if (p == pageNum)
+            {
+                <span class="page-link current" aria-current="page">@p</span>
+            }
+            else
+            {
+                <a class="page-link" asp-action="Index" asp-route-categorieId="@selectedCat" asp-route-recherche="@recherche" asp-route-page="@p" asp-route-pageSize="@pageSize">@p</a>
+            }
+        }
+        @if (pageEnd < totalPages)
+        {
+            @if (pageEnd < totalPages - 1)
+            {
+                <span class="page-ellipsis" aria-hidden="true">…</span>
+            }
+            <a class="page-link" asp-action="Index" asp-route-categorieId="@selectedCat" asp-route-recherche="@recherche" asp-route-page="@totalPages" asp-route-pageSize="@pageSize">@totalPages</a>
+        }
+
+        @if (pageNum < totalPages)
+        {
+            <a class="page-link arrow" aria-label="Page suivante" asp-action="Index" asp-route-categorieId="@selectedCat" asp-route-recherche="@recherche" asp-route-page="@(pageNum + 1)" asp-route-pageSize="@pageSize"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7" /></svg></a>
+        }
+        else
+        {
+            <span class="page-link arrow btn disabled" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7" /></svg></span>
+        }
+    </nav>
+    <p class="pagination-meta">Page @pageNum sur @totalPages — @totalCount plat(s)</p>
+</div>

@@ -1,0 +1,65 @@
+﻿@model Restaurant.FrontOffice.ViewModels.InscriptionViewModel
+@{ ViewData["Title"] = "Inscription"; }
+
+<div class="container">
+    <div class="auth-layout">
+        <div class="auth-side">
+            <span class="hero-pill">Nouveau client</span>
+            <h2>Rejoignez la table</h2>
+            <p>Créez votre compte pour réserver votre table en ligne, suivre vos réservations et télécharger vos bons à tout moment.</p>
+            <div class="auth-side-actions">
+                <a class="btn btn-primary btn-small" asp-controller="Menu" asp-action="Index">Découvrir le menu</a>
+                <a class="btn btn-outline btn-small" asp-controller="Home" asp-action="Index" asp-fragment="a-propos">À propos</a>
+            </div>
+        </div>
+        <div class="auth-main">
+            <h1>Créer un compte</h1>
+            <p class="muted" style="margin:0 0 20px">Rejoignez-nous pour réserver votre table en ligne.</p>
+            <form asp-action="Inscription" method="post" class="form-stack">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Prenom"></label>
+                        <input asp-for="Prenom" class="form-control" autocomplete="given-name" />
+                        <span asp-validation-for="Prenom" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Nom"></label>
+                        <input asp-for="Nom" class="form-control" autocomplete="family-name" />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Telephone">Téléphone</label>
+                    <input asp-for="Telephone" class="form-control" autocomplete="tel" />
+                    <span asp-validation-for="Telephone" class="text-danger"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="MotDePasse">Mot de passe</label>
+                        <input asp-for="MotDePasse" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="MotDePasse" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ConfirmerMotDePasse">Confirmer le mot de passe</label>
+                        <input asp-for="ConfirmerMotDePasse" class="form-control" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmerMotDePasse" class="text-danger"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Créer mon compte</button>
+            </form>
+            <p class="auth-alt">Déjà un compte ? <a asp-action="Connexion">Se connecter</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+}
